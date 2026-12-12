@@ -96,8 +96,7 @@ public class Battleship {
 
     static int randomInt(int max) {
         return (int) (Math.random() * max);
-        // Умножаем на max: при max=10 получается число от 0 до 9.99
-        // (int) - "приведение типа": превращает дробное в целое, отбрасывая дробную часть.
+        
     }
 
     static int readCoordinate(Scanner sc, String prompt) {
@@ -116,10 +115,8 @@ public class Battleship {
         while (placed < SHIPS) {
   
             System.out.println("Place ship " + (placed + 1) + " of " + SHIPS);
-            int row = readCoordinate(sc, "Row (0-9): ");
-            // Читаем строку для корабля.
-            int col = readCoordinate(sc, "Column (0-9): ");
-            // Читаем столбец.
+            int row = readCoordinate(sc, "Row (0-9): ");           
+            int col = readCoordinate(sc, "Column (0-9): ");            
             if (row == -1 || col == -1) {
                   System.out.println("Invalid coordinates!");
                 continue;
@@ -134,59 +131,45 @@ public class Battleship {
         }
     }
 
-    static void placeComputerShips(char[][] board) {
-        // Компьютер расставляет корабли случайно.
-        int placed = 0;
-        // Счётчик поставленных кораблей.
-        while (placed < SHIPS) {
-            // Повторяем, пока не поставим три.
+    static void placeComputerShips(char[][] board) {        
+        int placed = 0;        
+        while (placed < SHIPS) {            
             int r = randomInt(SIZE);
             int c = randomInt(SIZE);
             if (board[r][c] != 'S') {
                   board[r][c] = 'S';
-                  placed++;
-                // Считаем если клетка была занята, мы ничего не делаем и просто пробуем снова.
+                  placed++;              
             }
         }
     }
 
-    static void printBoards(char[][] player, char[][] computer) {
-        // Печатает оба поля рядом
-        System.out.println();
-        // Пустая строка, просто для красивого отступа.
+    static void printBoards(char[][] player, char[][] computer) {       
+        System.out.println();        
         System.out.println("      YOUR BOARD              COMPUTER BOARD");
         System.out.print("   ");
-        // Три пробела: сдвиг чтобы номера столбцов встали над клетками, а не над номерами строк
-
         for (int j = 0; j < SIZE; j++) {
              System.out.print(j + " ");
         }
         System.out.print("     ");
         // Промежуток между двумя полями.
-        for (int j = 0; j < SIZE; j++) {
-            // Те же номера столбцов для поля компа.
+        for (int j = 0; j < SIZE; j++) {           
             System.out.print(j + " ");
         }
 
         System.out.println();
         for (int i = 0; i < SIZE; i++) {
                System.out.print(i + "  ");
-            // Номер строки слева.
-
             for (int j = 0; j < SIZE; j++) {
-                // Клетки этой строки поля игрока.
-                System.out.print(player[i][j] + " ");
-                // Печатаем символ и пробел. Своё поле чел видит целиком, с кораблями.
+                
+                System.out.print(player[i][j] + " ");               
             }
-            System.out.print("   " + i + "  ");
-            // Промежуток, затем номер строки перед полем компа
+            System.out.print("   " + i + "  ");          
             for (int j = 0; j < SIZE; j++) {
-                // Клетки этой же строки поля компа
+                
+
                 char ch = computer[i][j];
-                // Берём символ во временную переменную, чтобы при необходимости подменить его.
-                if (ch == 'S') {
-                    ch = '~';
-                    // Прячем его показываем как воду. Меняем только копию ch, а сам массив остаётся нетронутым это и есть hidden information
+                        if (ch == 'S') {
+                    ch = '~';               
                 }
                 System.out.print(ch + " ");
             }
