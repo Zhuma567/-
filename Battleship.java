@@ -1,45 +1,25 @@
 import java.util.Scanner;
 public class Battleship {
     static final int SIZE = 10;
-    // SIZE - имя.ЗАГЛАВНЫМИ буквами Зачем: если захочу изменить поле, поменяю ОДНО число здесь, а не все места в коде.
     static final int SHIPS = 3;
-    // Константа шиип то есть число кораблей
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         char[][] playerBoard = createBoard();
-        // Квадратные скобки означают массив 2 скобки двойной массив
-        // Результат запоминается в переменной playerBoard.
         char[][] computerBoard = createBoard();
         placePlayerShips(sc, playerBoard);
-        // массивы передаются типа как по ссылке метод получает не копию таблицы,а саму таблицу поэтому после вызова playerBoard уже содержит корабли
         placeComputerShips(computerBoard);
-        // Компьютер расставляет корабли случайно
-
         int playerShipsLeft = SHIPS;
-        // Переменная: сколько кораблей чела еще осталось.
         int computerShipsLeft = SHIPS;
-        // То же самое для компа.
-
         int playerShots = 0;
-        // Счётчик корректных выстрелов чела
         int computerShots = 0;
-        // Счётчик выстрелов компа
-
         while (playerShipsLeft > 0 && computerShipsLeft > 0) {
             // while - цикл повторяется, пока условие тру.
-           printBoards(playerBoard, computerBoard);
-            // Рисуем оба поля. Корабли компьютера метод скрывает.
+           printBoards(playerBoard, computerBoard)
             boolean validShot = false;
 
-            while (!validShot) {
-                // ! - логическое "НЕ". !validShot значит "validShot равно false".
-                // Для того чтобы чел не теряел ход, если ошибся вопрос просто задаётся заново
-
-                int row = readCoordinate(sc, "Your shot: row (0-9): ");
-                // вызов метода
-                int col = readCoordinate(sc, "Your shot: column (0-9): ");
-                // То же для столбца.
-
+            while (!validShot) {          
+                int row = readCoordinate(sc, "Your shot: row (0-9): ");              
+                int col = readCoordinate(sc, "Your shot: column (0-9): ");               
                 if (row == -1 || col == -1) {
                     // || - "ИЛИ"
                     System.out.println("Invalid coordinates! Enter numbers 0-9.");
@@ -57,10 +37,8 @@ public class Battleship {
                 // ++ увеличивает переменную на 1
                 if (cell == 'S') {
                     // Если в клетке стоял корабль компьютера - это попадание.
-                    computerBoard[row][col] = 'X';
-                    // Заменяем 'S' на 'X', чтобы отметить поражённый корабль.
-                    computerShipsLeft--;
-                    // -- уменьшает на 1 у компа на один корабль меньше.
+                    computerBoard[row][col] = 'X';                  
+                    computerShipsLeft--;                 
                     System.out.println("Hit!");
                      } else {
                     computerBoard[row][col] = 'o';
@@ -69,18 +47,16 @@ public class Battleship {
             }
             if (computerShipsLeft == 0) {
                break;
-                // break - "выпрыгнуть из цикла" ознч проигрыш
             }
 
             int r;
             // Значение присвоим ниже внутри цикла. Объявить заранее нужно потому,что переменная созданная ВНУТРИ { }, не видна снаружи, а нам r нужна и после цикла.
             int c;
-            // То же для столбца.
             do {
                 r = randomInt(SIZE);
                 c = randomInt(SIZE);
             } while (playerBoard[r][c] == 'X' || playerBoard[r][c] == 'o');
-            // для того чтобы цикл был не бесконечным
+          // для небесконечности цикла
             computerShots++;
             System.out.println("Computer shot: row " + r + ", column " + c);
             if (playerBoard[r][c] == 'S') {
@@ -94,7 +70,6 @@ public class Battleship {
             }
         }
         printBoards(playerBoard, computerBoard);
-        // Печатаем поля в последний раз, чтобы игрок увидел итог.
 
         if (computerShipsLeft == 0) {
             System.out.println("YOU WIN!");
@@ -103,7 +78,7 @@ public class Battleship {
         }
         System.out.println("Valid shots - you: " + playerShots + ", computer: " + computerShots);
         sc.close();
-        // просто закрываем сканер
+       
     }
 
     static char[][] createBoard() {
@@ -111,13 +86,12 @@ public class Battleship {
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
                 board[i][j] = '~';
-                // Кладём в клетку символ воды.
+                
             }
         }
 
         return board;
-        // return завершает метод и отдаёт результат тому, кто его вызвал.
-        // В main это значение попало в playerBoard (или computerBoard).
+       
     }
 
     static int randomInt(int max) {
@@ -130,21 +104,17 @@ public class Battleship {
         System.out.print(prompt);
         String s = sc.nextLine().trim();
         // .trim() - метод строки, убирает пробелы в начале и конце.
-        // Пример: "  5 " превратится в "5".
         if (s.length() == 1 && s.charAt(0) >= '0' && s.charAt(0) <= '9') {
-            // Условие: "один символ, и он цифра от 0 до 9".
+            //"один символ, и он цифра от 0 до 9".
             return s.charAt(0) - '0';
         }
 
         return -1;
-        // Если проверка не прошла, возвращаем -1. Вызывающий код понимает: "ввод плохой".
-    }
+         }
         static void placePlayerShips(Scanner sc, char[][] board) {
-        // void: метод ничего не возвращает, он просто меняет массив board.
         int placed = 0;
-        // Сколько кораблей уже поставлено.
         while (placed < SHIPS) {
-            // Ставим, пока не поставим все три.
+  
             System.out.println("Place ship " + (placed + 1) + " of " + SHIPS);
             int row = readCoordinate(sc, "Row (0-9): ");
             // Читаем строку для корабля.
