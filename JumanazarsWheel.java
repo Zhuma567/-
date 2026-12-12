@@ -2,7 +2,7 @@ import java.util.Scanner;
 public class JumanazarsWheel {
     public static void main(String[] args) {
        Scanner sc = new Scanner(System.in);
-        String[] words = {"JAVA", "PYTHON", "KEYBOARD", "COMPUTER", "PROGRAM", "ARRAY"};
+        String[] words = {"JUMA", "CLASS", "PEOPLE", "UNIVERSITY", "ENGINEER", "PLOV"};
          String word = words[(int) (Math.random() * words.length)];
         // переменная word
         boolean[] revealed = new boolean[word.length()];
